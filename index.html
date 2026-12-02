@@ -1,0 +1,603 @@
+<title>Anbet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Concepto: look limpio tipo iPhone. Fondo blanco y celeste, letra del sistema de Apple (San Francisco) con Inter como respaldo en otros equipos, esquinas muy redondeadas, nav flotante, celular al centro con tarjetas de vidrio y bloques tipo bento. Un solo look claro a propósito. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --soft: #f0f8ff;
+  --surface: #ffffff;
+  --surface-2: #e8f4fe;
+  --ink: #0b2540;
+  --muted: #526b82;
+  --line: rgba(11, 37, 64, .10);
+  --accent: #0a7ad6;
+  --accent-2: #38b6ff;
+  --sky: #d7efff;
+  --wa: #25d366;
+  --wa-ink: #05200f;
+  --bubble-in: #ffffff;
+  --bubble-out: #d9fdd3;
+  --f: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f); font-size: 17px; line-height: 1.5; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; line-height: 1.07; letter-spacing: -0.03em; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; border-radius: 8px; }
+
+.wrap {
+  max-width: 1120px; margin-inline: auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+section { padding-block: 72px; }
+.kicker { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+h2 { font-size: clamp(30px, 4.6vw, 48px); font-weight: 800; max-width: 20ch; }
+.sub { color: var(--muted); max-width: 54ch; margin-top: 16px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 54px; padding: 0 28px; border-radius: 999px; border: 0;
+  background: var(--accent); color: #fff; font: 600 17px var(--f); letter-spacing: -0.01em; text-decoration: none; cursor: pointer;
+  transition: transform .15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.soft { background: var(--surface-2); color: var(--accent); }
+.btn.white { background: #fff; color: var(--accent); }
+.btn.wa { background: var(--wa); color: var(--wa-ink); }
+.btn.sm { min-height: 46px; padding: 0 20px; font-size: 15.5px; }
+
+/* Hero */
+.hero {
+  position: relative; overflow: hidden;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 130px); padding-bottom: 110px;
+  color: #fff;
+  background: #0b2540;
+  isolation: isolate;
+}
+.hero::before { content: ""; position: absolute; inset: -230px 0 -10px; z-index: -1; background: url("fotos/web.jpg") center 38% / cover no-repeat; filter: url(#duo); transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(6, 32, 66, .55) 0%, rgba(10, 100, 190, .38) 60%, rgba(56, 182, 255, .30) 100%); }
+.hero > .wrap { position: relative; z-index: 1; }
+.nav-wrap { position: fixed; z-index: 20; top: calc(12px + env(safe-area-inset-top, 0px)); left: 0; right: 0; pointer-events: none;
+  padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+.nav { pointer-events: auto; max-width: 1120px; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pill { background: rgba(255, 255, 255, .92); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 18px; padding: 10px 18px; box-shadow: 0 6px 24px rgba(10, 122, 214, .12); }
+.logo { font-weight: 800; font-size: 20px; text-decoration: none; letter-spacing: -0.03em; }
+.logo i { font-style: normal; color: var(--accent); }
+.menu { display: flex; gap: 22px; font-size: 14.5px; font-weight: 600; }
+.menu a { text-decoration: none; color: var(--muted); }
+.menu a:hover { color: var(--accent); }
+.nav .btn { min-height: 44px; padding: 0 18px; font-size: 15px; }
+
+.hero-copy { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.badge { display: inline-flex; gap: 10px; align-items: center; background: rgba(255, 255, 255, .16); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: 5px 14px 5px 5px; font-size: 14px; font-weight: 500; margin-bottom: 26px; color: #fff; }
+.badge b { background: #fff; color: var(--accent); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; }
+.hero h1 { font-size: clamp(42px, 8vw, 84px); font-weight: 800; max-width: 14ch; color: #fff; text-shadow: 0 2px 24px rgba(6, 32, 66, .35); }
+.hero h1 em { font-style: normal; color: #a9e0ff; }
+.hero .sub { font-size: 19px; max-width: 46ch; color: #eaf6ff; }
+.cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+
+.stage { position: relative; margin-top: 54px; display: grid; grid-template-columns: 1fr minmax(280px, 330px) 1fr; gap: 56px; align-items: center; }
+.phone { background: #0b2540; border-radius: 50px; padding: 10px; box-shadow: 0 30px 80px rgba(3, 18, 40, .5), inset 0 0 0 2px rgba(255, 255, 255, .14); min-width: 0; }
+.screen { position: relative; background: #f2f7fc; color: var(--ink); border-radius: 41px; overflow: hidden; display: flex; flex-direction: column; }
+.island { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 92px; height: 26px; border-radius: 14px; background: #0b2540; }
+.status { display: flex; justify-content: space-between; align-items: center; padding: 14px 26px 6px; font-size: 14px; font-weight: 700; }
+.status .ic { display: flex; gap: 5px; align-items: center; }
+.app-head { display: flex; align-items: center; gap: 10px; padding: 10px 16px 6px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #38b6ff, #0a7ad6); color: #fff; display: grid; place-items: center; font-weight: 800; flex: none; }
+.app-head .t b { display: block; font-size: 17px; letter-spacing: -0.02em; line-height: 1.15; }
+.app-head .t small { color: var(--muted); font-size: 12px; }
+.bell { margin-left: auto; width: 38px; height: 38px; border-radius: 50%; background: #fff; display: grid; place-items: center; position: relative; flex: none; }
+.bell::after { content: ""; position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: #ef476f; border: 2px solid #fff; }
+.days { display: flex; gap: 6px; padding: 8px 16px 4px; }
+.day { flex: 1; text-align: center; background: #fff; border-radius: 14px; padding: 7px 0; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.day b { display: block; font-size: 16px; color: var(--ink); letter-spacing: -0.02em; }
+.day.on { background: var(--accent); color: #dff1ff; }
+.day.on b { color: #fff; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 16px 2px; }
+.stat { background: #fff; border-radius: 18px; padding: 11px 13px; }
+.stat small { display: block; color: var(--muted); font-size: 11.5px; }
+.stat b { font-size: 21px; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.stat.hl { background: linear-gradient(135deg, #0a7ad6, #38b6ff); color: #fff; }
+.stat.hl small { color: #dff1ff; }
+.list-title { display: flex; justify-content: space-between; padding: 12px 18px 6px; font-size: 14px; font-weight: 700; }
+.list-title span { color: var(--accent); font-weight: 600; font-size: 13px; }
+.appt { display: flex; gap: 10px; align-items: center; margin: 0 16px 8px; background: #fff; border-radius: 18px; padding: 10px 12px; }
+.appt .time { width: 42px; font-size: 12.5px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+.appt .mini-av { width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); color: var(--accent); display: grid; place-items: center; font-size: 12px; font-weight: 800; flex: none; }
+.appt .who { min-width: 0; flex: 1; font-size: 14px; font-weight: 600; line-height: 1.2; }
+.appt .who small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+.tabbar { display: flex; justify-content: space-around; background: rgba(255, 255, 255, .95); border-top: 1px solid var(--line); padding: 10px 6px 20px; margin-top: 8px; }
+.tab { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 600; color: #8aa0b4; }
+.tab.on { color: var(--accent); }
+.cap { text-align: center; font-size: 13px; color: #d6ecff; margin-top: 14px; }
+.row { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 11px 12px; margin-bottom: 9px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; background: #c3d3e0; flex: none; }
+.dot.ok { background: var(--wa); }
+.row div { min-width: 0; flex: 1; font-size: 14.5px; font-weight: 600; line-height: 1.25; }
+.row small { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.chip { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #dcf8e6; color: #0d7a3a; white-space: nowrap; }
+.chip.w { background: #e3f2ff; color: var(--accent); }
+.glass { background: rgba(255, 255, 255, .75); border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 8px 30px rgba(10, 122, 214, .14); border-radius: 24px; padding: 20px; backdrop-filter: blur(12px); min-width: 0; }
+.side { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.side.l { justify-self: end; max-width: 230px; }
+.side.r { justify-self: start; max-width: 250px; }
+.scene { display: block; width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: cover; border-radius: 22px; box-shadow: 0 10px 30px rgba(6, 32, 66, .35); filter: url(#duo); }
+.hero .glass { color: var(--ink); }
+.art { display: block; width: 100%; height: auto; margin-top: auto; padding-top: 14px; }
+.demo .scene { box-shadow: none; margin-bottom: 6px; }
+.glass .ic { width: 46px; height: 46px; border-radius: 14px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 22px; margin-bottom: 12px; }
+.glass b { display: block; font-size: 17px; line-height: 1.2; letter-spacing: -0.02em; }
+.glass p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.glass ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
+.glass li::before { content: "✓"; color: var(--accent); font-weight: 800; margin-right: 8px; }
+
+/* Cinta de rubros */
+.marq { border-block: 1px solid var(--line); padding-block: 18px; overflow: hidden; background: var(--bg); }
+.marq-track { display: flex; gap: 12px; width: max-content; animation: slide 38s linear infinite; }
+.marq-track span { background: var(--soft); border-radius: 999px; padding: 8px 18px; font-weight: 600; font-size: 15px; color: var(--accent); white-space: nowrap; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* Bento */
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 38px; }
+.card { background: var(--soft); border-radius: 28px; padding: 28px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.card h3 { font-size: 24px; font-weight: 700; }
+.card p { color: var(--muted); font-size: 16px; }
+.c-a { grid-column: span 3; } .c-b { grid-column: span 3; } .c-c { grid-column: span 2; } .c-d { grid-column: span 2; } .c-e { grid-column: span 2; }
+.mini { margin-top: auto; padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.bub { max-width: 86%; padding: 9px 13px; border-radius: 16px; font-size: 14.5px; background: var(--bubble-in); box-shadow: 0 1px 2px rgba(11, 37, 64, .08); }
+.bub.out { align-self: flex-end; background: var(--bubble-out); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span { background: #fff; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.tags span.on { background: var(--accent); color: #fff; }
+
+/* Ejemplos */
+.demos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 38px; }
+.demo { background: linear-gradient(160deg, #e3f3ff, #f6fbff); border-radius: 28px; padding: 30px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.demo h3 { font-size: 28px; font-weight: 800; }
+.demo p { color: var(--muted); }
+.demo ul { margin: 0 0 6px; padding-left: 18px; color: var(--ink); display: grid; gap: 4px; }
+.demo .btn { align-self: flex-start; margin-top: auto; }
+
+/* Precios */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 38px; align-items: stretch; }
+.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 30px 26px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.plan.main { background: linear-gradient(170deg, #d7efff, #f3faff 70%); border: 2px solid var(--accent-2); box-shadow: 0 14px 40px rgba(10, 122, 214, .15); }
+.plan .tag { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.plan h3 { font-size: 24px; font-weight: 700; }
+.price { font-size: 38px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.price small { font-size: 15px; font-weight: 500; color: var(--muted); }
+.plan ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--ink); font-size: 15.5px; }
+.plan li::before { content: "✓"; color: var(--accent); font-weight: 800; margin-right: 9px; }
+.plan .btn { margin-top: auto; }
+.note { margin-top: 24px; color: var(--muted); font-size: 15px; max-width: 72ch; }
+
+/* Pasos */
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 38px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.steps li { counter-increment: s; background: var(--soft); border-radius: 24px; padding: 24px; min-width: 0; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; margin-bottom: 16px; }
+.steps h3 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.steps p { color: var(--muted); font-size: 15.5px; }
+
+/* FAQ */
+.faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: start; }
+details { border-bottom: 1px solid var(--line); padding-block: 18px; }
+summary { cursor: pointer; font-weight: 700; font-size: 18px; }
+details p { color: var(--muted); margin-top: 10px; }
+
+/* Cierre */
+.cta-box { text-align: center; border-radius: 36px; padding: 64px 22px; display: flex; flex-direction: column; align-items: center; color: #fff;
+  background: radial-gradient(60% 90% at 50% 0%, rgba(255, 255, 255, .28), transparent 70%), linear-gradient(160deg, #0a7ad6, #38b6ff); }
+.cta-box .kicker { color: #e3f4ff; }
+.cta-box h2 { max-width: 16ch; margin-inline: auto; }
+.cta-box .sub { margin-inline: auto; color: #eaf6ff; }
+.numline { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; color: #eaf6ff; font-size: 15px; }
+.numline strong { color: #fff; font-variant-numeric: tabular-nums; user-select: all; }
+.copy { font: 600 14px var(--f); padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .5); background: rgba(255, 255, 255, .18); color: #fff; cursor: pointer; }
+footer { padding-block: 30px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+@media (max-width: 900px) {
+  .menu { display: none; }
+  .stage { grid-template-columns: 1fr; }
+  .side { display: none; }
+  .phone { max-width: 340px; margin-inline: auto; width: 100%; }
+  .bento, .plans, .demos { grid-template-columns: 1fr; }
+  .c-a, .c-b, .c-c, .c-d, .c-e { grid-column: auto; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .faq-grid { grid-template-columns: 1fr; gap: 20px; }
+  section { padding-block: 54px; }
+}
+@media (max-width: 520px) {
+  .steps { grid-template-columns: 1fr; }
+  .cta-row .btn, .demo .btn, .plan .btn { width: 100%; }
+}
+/* Escaparate del celular: dos filas de fichas que corren por detrás en sentidos opuestos */
+.showcase { padding-block: 72px 0; overflow: hidden; background: var(--bg); --t: 190px; }
+.showcase .wrap { text-align: center; }
+.showcase h2 { margin-inline: auto; }
+.showcase .sub { margin-inline: auto; }
+.show-inner { margin-top: 44px; }
+.stage2 { position: relative; display: flex; justify-content: center; }
+.stage2 .phone { position: relative; z-index: 2; width: 330px; flex: none; border-bottom-left-radius: 50px 50px; box-shadow: 0 30px 80px rgba(10, 122, 214, .28), inset 0 0 0 2px rgba(255, 255, 255, .14); }
+.tiles { position: absolute; left: 0; right: 0; top: 70px; z-index: 1; overflow: hidden; padding-block: 14px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); }
+.tiles.low { top: calc(70px + var(--t) + 34px); }
+.track { display: flex; gap: 20px; width: max-content; animation: slide 46s linear infinite; }
+.track.rev { animation-direction: reverse; animation-duration: 54s; }
+.tile { flex: none; width: var(--t); height: var(--t); border-radius: 30px; object-fit: cover; box-shadow: 0 10px 30px rgba(10, 122, 214, .14); }
+.t-ph { filter: url(#duo); }
+.t-ic { background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 14px; text-align: center; font-weight: 600; font-size: 17px; line-height: 1.2; letter-spacing: -0.01em; border: 1px solid var(--line); }
+.ic { width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; }
+.ic svg { width: 32px; height: 32px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.b-1 { background: #0a7ad6; } .b-2 { background: #38b6ff; } .b-3 { background: #0b2540; } .b-wa { background: #25d366; }
+@media (max-width: 900px) { .showcase { --t: 150px; } .tiles { top: 56px; } .tiles.low { top: calc(56px + var(--t) + 30px); } .t-ic { font-size: 15px; } .ic { width: 58px; height: 58px; } .ic svg { width: 26px; height: 26px; } }
+@media (max-width: 520px) { .stage2 .phone { width: min(300px, 100%); } }
+@media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+
+/* Animaciones al hacer scroll: los bloques suben y aparecen despacio, uno tras otro. */
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+.rv { transition: opacity 1s cubic-bezier(.2, .7, .2, 1), transform 1s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 120ms); }
+html.rv-on .rv:not(.in) { opacity: .16; transform: translateY(44px); transition-delay: 0s; }
+html.rv-on .rv.rv-scale:not(.in) { transform: translateY(60px) scale(.94); }
+html.rv-on .rv.rv-left:not(.in) { transform: translateX(-48px); }
+html.rv-on .rv.rv-right:not(.in) { transform: translateX(48px); }
+.card, .demo, .plan, .steps li { transition-property: opacity, transform, box-shadow; }
+.card:hover, .demo:hover, .plan:hover, .steps li:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(10, 122, 214, .16); }
+.pill { transition: box-shadow .3s ease, background .3s ease; }
+.nav-wrap.scrolled .pill { box-shadow: 0 10px 34px rgba(6, 32, 66, .28); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marq-track { animation: none; } .btn { transition: none; } .btn:hover { transform: none; }
+  .rv { transition: none; } .hero::before { transform: none; }
+  .card:hover, .demo:hover, .plan:hover, .steps li:hover { transform: none; }
+}
+</style>
+
+<div class="nav-wrap">
+  <nav class="nav" aria-label="Principal">
+    <a class="pill logo" href="#inicio">An<i>bet</i></a>
+    <div class="pill menu"><a href="#incluye">Qué incluye</a><a href="#demos">Ejemplos</a><a href="#paquetes">Precios</a><a href="#preguntas">Preguntas</a></div>
+    <a class="btn wa js-wa" href="#contacto">Escríbeme</a>
+  </nav>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="duo" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0"/>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.03 0.84"/>
+        <feFuncG type="table" tableValues="0.13 0.94"/>
+        <feFuncB type="table" tableValues="0.25 1"/>
+      </feComponentTransfer>
+    </filter>
+    <clipPath id="c-pole"><rect x="344" y="110" width="20" height="76" rx="10"/></clipPath>
+    <symbol id="s-barber" viewBox="0 0 400 220">
+      <rect width="400" height="220" fill="#d7efff"/>
+      <circle cx="60" cy="34" r="20" fill="#fff" opacity=".75"/><circle cx="80" cy="40" r="15" fill="#fff" opacity=".75"/><circle cx="318" cy="26" r="14" fill="#fff" opacity=".75"/><circle cx="334" cy="30" r="10" fill="#fff" opacity=".75"/>
+      <rect y="190" width="400" height="30" fill="#a9d4f2"/>
+      <rect x="50" y="60" width="280" height="130" fill="#fff"/>
+      <g fill="#0a7ad6"><rect x="50" y="40" width="35" height="36"/><rect x="120" y="40" width="35" height="36"/><rect x="190" y="40" width="35" height="36"/><rect x="260" y="40" width="35" height="36"/><circle cx="67.5" cy="76" r="17.5"/><circle cx="137.5" cy="76" r="17.5"/><circle cx="207.5" cy="76" r="17.5"/><circle cx="277.5" cy="76" r="17.5"/></g>
+      <g fill="#bfe3ff"><rect x="85" y="40" width="35" height="36"/><rect x="155" y="40" width="35" height="36"/><rect x="225" y="40" width="35" height="36"/><rect x="295" y="40" width="35" height="36"/><circle cx="102.5" cy="76" r="17.5"/><circle cx="172.5" cy="76" r="17.5"/><circle cx="242.5" cy="76" r="17.5"/><circle cx="312.5" cy="76" r="17.5"/></g>
+      <rect x="135" y="98" width="130" height="24" rx="7" fill="#0b2540"/>
+      <text x="200" y="115" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Inter, sans-serif">NAVAJA 51</text>
+      <rect x="68" y="128" width="130" height="62" rx="6" fill="#e8f4fe" stroke="#0b2540" stroke-opacity=".15"/>
+      <circle cx="172" cy="148" r="13" fill="#fff" stroke="#0b2540" stroke-opacity=".3" stroke-width="2"/>
+      <rect x="108" y="134" width="28" height="34" rx="9" fill="#0a7ad6"/><rect x="102" y="164" width="44" height="11" rx="5" fill="#0b2540"/><rect x="120" y="175" width="8" height="10" fill="#0b2540"/><rect x="100" y="184" width="48" height="4" rx="2" fill="#0b2540"/>
+      <rect x="222" y="124" width="84" height="66" rx="6" fill="#0a7ad6"/><rect x="232" y="132" width="64" height="32" rx="4" fill="#bfe3ff"/><circle cx="238" cy="176" r="3.5" fill="#fff"/>
+      <rect x="344" y="110" width="20" height="76" rx="10" fill="#fff" stroke="#0b2540" stroke-opacity=".25"/>
+      <g clip-path="url(#c-pole)"><path d="M340 120 L368 138 M340 138 L368 156 M340 156 L368 174 M340 174 L368 192" stroke="#ef476f" stroke-width="7"/><path d="M340 129 L368 147 M340 147 L368 165 M340 165 L368 183" stroke="#0a7ad6" stroke-width="5"/></g>
+      <circle cx="354" cy="108" r="10" fill="#0b2540"/><rect x="342" y="184" width="24" height="7" rx="3" fill="#0b2540"/>
+    </symbol>
+    <symbol id="s-resto" viewBox="0 0 400 220">
+      <rect width="400" height="220" fill="#d7efff"/>
+      <circle cx="70" cy="34" r="20" fill="#fff" opacity=".75"/><circle cx="90" cy="40" r="15" fill="#fff" opacity=".75"/><circle cx="320" cy="28" r="14" fill="#fff" opacity=".75"/>
+      <rect y="190" width="400" height="30" fill="#a9d4f2"/>
+      <rect x="40" y="60" width="290" height="130" fill="#fff"/>
+      <g fill="#ff8a5b"><rect x="40" y="40" width="36" height="36"/><rect x="112" y="40" width="36" height="36"/><rect x="184" y="40" width="36" height="36"/><rect x="256" y="40" width="36" height="36"/><circle cx="58" cy="76" r="18"/><circle cx="130" cy="76" r="18"/><circle cx="202" cy="76" r="18"/><circle cx="274" cy="76" r="18"/></g>
+      <g fill="#ffe3d3"><rect x="76" y="40" width="36" height="36"/><rect x="148" y="40" width="36" height="36"/><rect x="220" y="40" width="36" height="36"/><rect x="292" y="40" width="38" height="36"/><circle cx="94" cy="76" r="18"/><circle cx="166" cy="76" r="18"/><circle cx="238" cy="76" r="18"/><circle cx="311" cy="76" r="19"/></g>
+      <rect x="120" y="98" width="140" height="24" rx="7" fill="#0b2540"/>
+      <text x="190" y="115" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700" font-family="Inter, sans-serif">MESA NORTEÑA</text>
+      <rect x="56" y="128" width="140" height="62" rx="6" fill="#fff6ef" stroke="#0b2540" stroke-opacity=".15"/>
+      <line x1="126" y1="128" x2="126" y2="138" stroke="#0b2540" stroke-width="2"/><path d="M112 148 Q126 130 140 148 Z" fill="#ff8a5b"/>
+      <rect x="70" y="170" width="112" height="6" rx="3" fill="#0b2540"/><rect x="82" y="176" width="5" height="14" fill="#0b2540"/><rect x="166" y="176" width="5" height="14" fill="#0b2540"/>
+      <ellipse cx="97" cy="167" rx="15" ry="4" fill="#fff" stroke="#0b2540" stroke-opacity=".3"/><ellipse cx="155" cy="167" rx="15" ry="4" fill="#fff" stroke="#0b2540" stroke-opacity=".3"/><circle cx="97" cy="163" r="5" fill="#ffb454"/><circle cx="155" cy="163" r="5" fill="#34c38f"/>
+      <rect x="216" y="124" width="84" height="66" rx="6" fill="#0a7ad6"/><rect x="226" y="132" width="64" height="32" rx="4" fill="#bfe3ff"/><circle cx="232" cy="176" r="3.5" fill="#fff"/>
+      <rect x="344" y="116" width="44" height="72" rx="5" fill="#0b2540"/><path d="M352 134h28M352 146h20M352 158h26M352 170h16" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/><rect x="338" y="186" width="56" height="5" rx="2" fill="#5b3a29"/>
+      <rect x="312" y="166" width="24" height="24" rx="4" fill="#ff8a5b"/><circle cx="324" cy="156" r="13" fill="#34c38f"/><circle cx="314" cy="164" r="9" fill="#2aa97a"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="badge"><b>Nuevo</b> Páginas web para negocios locales en Perú</span>
+        <h1>Tu negocio en internet, <em>listo para recibir clientes</em></h1>
+        <p class="sub">Hago la página de tu barbería, restaurante o tienda con tu carta, tus precios y un botón para que te escriban por WhatsApp. Lista en una semana.</p>
+        <div class="cta-row">
+          <a class="btn js-wa" href="#contacto">Quiero mi página</a>
+          <a class="btn white" href="#demos">▶ Ver ejemplos</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="showcase" id="app">
+    <div class="wrap">
+      <span class="kicker">Así se ve</span>
+      <h2>Tu negocio, siempre a un toque</h2>
+      <p class="sub">Tus servicios, tu carta y tus reservas en el celular de tus clientes, listos para escribirte por WhatsApp.</p>
+    </div>
+    <div class="show-inner">
+      <div class="stage2">
+        <div class="tiles"><div class="track">
+          <div class="tile t-ic"><span class="ic b-wa"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg></span>Reserva por WhatsApp</div>
+          <img class="tile t-ph" src="fotos/silla.jpg" alt="Silla de barbero en una barbería" loading="lazy">
+          <div class="tile t-ic"><span class="ic b-1"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>Carta con precios</div>
+          <img class="tile t-ph" src="fotos/pizza.jpg" alt="Pizza recién salida del horno" loading="lazy">
+          <div class="tile t-ic"><span class="ic b-3"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span>Pagos con Yape</div>
+          <img class="tile t-ph" src="fotos/barbero.jpg" alt="Barbero cortando el pelo a un cliente" loading="lazy">
+        </div></div>
+        <div class="tiles low"><div class="track rev">
+          <img class="tile t-ph" src="fotos/lasana.jpg" alt="Plato de lasaña servido en la mesa" loading="lazy">
+          <div class="tile t-ic"><span class="ic b-2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Horarios y ubicación</div>
+          <img class="tile t-ph" src="fotos/web.jpg" alt="Persona usando una página web en una laptop" loading="lazy">
+          <div class="tile t-ic"><span class="ic b-1"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span>Galería de fotos</div>
+          <img class="tile t-ph" src="fotos/silla.jpg" alt="Silla de barbero en una barbería" loading="lazy">
+          <div class="tile t-ic"><span class="ic b-wa"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>Hecha para el celular</div>
+        </div></div>
+        <div class="phone" aria-label="Ejemplo de una página de barbería con sus reservas">
+          <div class="screen">
+            <div class="island"></div>
+            <div class="status">
+              <span>3:12</span>
+              <span class="ic" aria-hidden="true">
+                <svg width="17" height="12" viewBox="0 0 17 12" fill="#0b2540"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="5.5" width="3" height="6.5" rx="1"/><rect x="9" y="3" width="3" height="9" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg>
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="#0b2540" stroke-width="2" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0M4 7a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1" fill="#0b2540"/></svg>
+                <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#0b2540" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#0b2540"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#0b2540" opacity=".5"/></svg>
+              </span>
+            </div>
+            <div class="app-head">
+              <div class="avatar">N</div>
+              <div class="t"><b>Hola, Navaja 51</b><small>Sábado 19 · 4 citas hoy</small></div>
+              <div class="bell" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b2540" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div>
+            </div>
+            <div class="days" aria-hidden="true">
+              <div class="day">Jue<b>17</b></div><div class="day">Vie<b>18</b></div><div class="day on">Sáb<b>19</b></div><div class="day">Dom<b>20</b></div><div class="day">Lun<b>21</b></div>
+            </div>
+            <div class="stats">
+              <div class="stat hl"><small>Reservas hoy</small><b>4</b></div>
+              <div class="stat"><small>Por confirmar</small><b>2</b></div>
+            </div>
+            <div class="list-title">Próximas citas <span>Ver todo</span></div>
+            <div class="appt"><span class="time">4:00</span><span class="mini-av">C</span><div class="who">Corte + barba<small>Carlos · por WhatsApp</small></div><span class="chip">Confirmada</span></div>
+            <div class="appt"><span class="time">4:45</span><span class="mini-av">L</span><div class="who">Corte clásico<small>Luis · por WhatsApp</small></div><span class="chip">Confirmada</span></div>
+            <div class="appt"><span class="time">5:30</span><span class="mini-av">J</span><div class="who">Perfilado de barba<small>Jorge · por WhatsApp</small></div><span class="chip w">Por confirmar</span></div>
+            <div class="tabbar" aria-hidden="true">
+              <div class="tab on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Agenda</div>
+              <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .6 3.5 2.5 3.5 6"/></svg>Clientes</div>
+              <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg>Mensajes</div>
+              <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="incluye">
+    <div class="wrap">
+      <span class="kicker">Qué incluye</span>
+      <h2>Una página simple que sí te trae mensajes</h2>
+      <p class="sub">Sin menús complicados. Cada parte existe para que el cliente decida rápido y te escriba.</p>
+      <div class="bento">
+        <article class="card c-a">
+          <h3>Reserva o pedido en un toque</h3>
+          <p>El botón abre tu WhatsApp con el mensaje listo. Tú solo confirmas.</p>
+          <div class="mini">
+            <div class="bub out">Hola, quiero reservar corte + barba el sábado a las 4 pm.</div>
+            <div class="bub">Listo, te esperamos el sábado a las 4:00 pm.</div>
+          </div>
+        </article>
+        <article class="card c-b">
+          <h3>Tu carta o tus servicios, claros</h3>
+          <p>Categorías, precios y fotos. El cliente ve todo antes de escribirte, así llegan menos preguntas repetidas.</p>
+          <div class="mini"><div class="tags"><span class="on">Cortes</span><span>Barba</span><span>Combos</span><span>Tintes</span><span>Cejas</span></div></div>
+        </article>
+        <article class="card c-c"><h3>Hecha para el celular</h3><p>Casi todos te buscarán desde el teléfono. Por eso empiezo diseñando para ahí.</p>
+          <svg class="art" viewBox="0 0 200 130" role="img" aria-label="Ilustración de una página en un celular">
+            <circle cx="40" cy="40" r="6" fill="#38b6ff" opacity=".5"/><circle cx="165" cy="30" r="4" fill="#ff8a5b"/><circle cx="158" cy="92" r="7" fill="#38b6ff" opacity=".5"/>
+            <rect x="68" y="6" width="64" height="124" rx="13" fill="#0b2540"/><rect x="73" y="14" width="54" height="108" rx="9" fill="#fff"/>
+            <rect x="73" y="14" width="54" height="22" rx="9" fill="#0a7ad6"/><rect x="73" y="26" width="54" height="10" fill="#0a7ad6"/><rect x="80" y="21" width="24" height="5" rx="2.5" fill="#fff"/>
+            <rect x="79" y="42" width="42" height="28" rx="5" fill="#bfe3ff"/><rect x="79" y="76" width="42" height="4" rx="2" fill="#c9dbe9"/><rect x="79" y="84" width="30" height="4" rx="2" fill="#c9dbe9"/>
+            <rect x="79" y="98" width="42" height="14" rx="7" fill="#25d366"/>
+          </svg></article>
+        <article class="card c-d"><h3>Te encuentran en Google</h3><p>Con tu nombre, horarios y ubicación visibles, y enlazada a tu Maps e Instagram.</p>
+          <svg class="art" viewBox="0 0 200 130" role="img" aria-label="Ilustración de un mapa con un negocio marcado">
+            <rect x="2" y="4" width="196" height="122" rx="14" fill="#d7efff"/>
+            <path d="M2 50 H198 M2 96 H198 M52 4 V126 M120 4 V126 M168 4 V126" stroke="#fff" stroke-width="9"/>
+            <rect x="60" y="58" width="52" height="32" rx="4" fill="#bfe3ff"/><rect x="128" y="10" width="34" height="34" rx="4" fill="#bfe3ff"/><rect x="8" y="58" width="36" height="32" rx="4" fill="#c4e8d0"/>
+            <path d="M100 8 C87 8 78 18 78 30 C78 45 100 62 100 62 C100 62 122 45 122 30 C122 18 113 8 100 8 Z" fill="#ef476f"/><circle cx="100" cy="30" r="8" fill="#fff"/>
+            <rect x="52" y="86" width="96" height="30" rx="9" fill="#fff"/><text x="100" y="99" text-anchor="middle" font-size="9" font-weight="700" fill="#0b2540" font-family="Inter, sans-serif">Tu negocio</text><text x="100" y="110" text-anchor="middle" font-size="10" fill="#f5a524">★★★★★</text>
+          </svg></article>
+        <article class="card c-e"><h3>Pagos con Yape</h3><p>En el paquete de tienda, el cliente paga en la misma página.</p>
+          <svg class="art" viewBox="0 0 200 130" role="img" aria-label="Ilustración de un pago recibido">
+            <rect x="22" y="14" width="156" height="102" rx="16" fill="#fff" stroke="#0b2540" stroke-opacity=".12"/>
+            <circle cx="100" cy="46" r="20" fill="#25d366"/><path d="M90 46 l7 7 l14 -15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="100" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#0b2540" font-family="Inter, sans-serif">Pago recibido</text>
+            <text x="100" y="105" text-anchor="middle" font-size="15" font-weight="800" fill="#0a7ad6" font-family="Inter, sans-serif">S/ 45.00</text>
+          </svg></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="demos" style="padding-top:0">
+    <div class="wrap">
+      <span class="kicker">Ejemplos</span>
+      <h2>Míralas desde tu celular</h2>
+      <p class="sub">Son demos con datos de ejemplo. Antes de que pagues nada, te la adapto con tu nombre y tus fotos.</p>
+      <div class="demos">
+        <article class="demo">
+          <img class="scene" src="fotos/barbero.jpg" alt="Barbero cortando el pelo a un cliente" width="1280" height="853" loading="lazy">
+          <h3>Barbería</h3>
+          <p>Servicios con precios, galería, horarios y reserva por WhatsApp.</p>
+          <ul><li>Reserva en un toque</li><li>Galería de cortes</li><li>Horarios y ubicación</li></ul>
+          <a class="btn" href="https://claude.ai/artifact/BRDrYaYsn2M6r5Xy18MARG" target="_blank" rel="noopener">Ver demo de barbería</a>
+        </article>
+        <article class="demo">
+          <img class="scene" src="fotos/lasana.jpg" alt="Plato de lasaña servido en la mesa" width="1280" height="854" loading="lazy">
+          <h3>Restaurante</h3>
+          <p>Carta por categorías, carrito simple y pedido por WhatsApp con el total.</p>
+          <ul><li>Pedido con total calculado</li><li>Carta fácil de actualizar</li><li>Horarios y ubicación</li></ul>
+          <a class="btn" href="https://claude.ai/artifact/9v6pUYxU8hA1L6TkHVChp2" target="_blank" rel="noopener">Ver demo de restaurante</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="paquetes" style="padding-top:0">
+    <div class="wrap">
+      <span class="kicker">Precios</span>
+      <h2>Precios claros, sin sorpresas</h2>
+      <div class="plans">
+        <article class="plan">
+          <p class="tag">Para empezar</p><h3>Página de presentación</h3>
+          <p class="price"><small>S/</small> 300 – 500</p>
+          <ul><li>Quiénes son, servicios y precios</li><li>Horarios y ubicación</li><li>Botón de WhatsApp</li></ul>
+          <a class="btn soft js-wa" href="#contacto">Lo quiero</a>
+        </article>
+        <article class="plan main">
+          <p class="tag">El más pedido</p><h3>Catálogo o reservas</h3>
+          <p class="price"><small>S/</small> 600 – 1,000</p>
+          <ul><li>Todo lo anterior</li><li>Carta o catálogo por categorías</li><li>Reserva o pedido por WhatsApp</li></ul>
+          <a class="btn js-wa" href="#contacto">Lo quiero</a>
+        </article>
+        <article class="plan">
+          <p class="tag">Para vender más</p><h3>Tienda con pagos</h3>
+          <p class="price"><small>S/</small> 1,200 – 2,500</p>
+          <ul><li>Carrito de compras</li><li>Pagos con Yape y tarjeta</li><li>Panel simple de productos</li></ul>
+          <a class="btn soft js-wa" href="#contacto">Lo quiero</a>
+        </article>
+      </div>
+      <p class="note">Mantenimiento mensual opcional: S/ 50 – 100 (cambios de precios, fotos y horarios). El dominio y el hosting los pagas tú al proveedor, entre S/ 150 y S/ 250 al año, y te ayudo a contratarlos. El precio final lo confirmo antes de empezar.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <span class="kicker">Cómo trabajamos</span>
+      <h2>De tu mensaje a tu página en una semana</h2>
+      <ol class="steps">
+        <li><h3>Me cuentas</h3><p>Por WhatsApp me dices qué vendes, tus precios y tus horarios.</p></li>
+        <li><h3>Ves tu demo</h3><p>Te muestro cómo quedaría con tu nombre y tus fotos. Sin compromiso.</p></li>
+        <li><h3>Adelanto de 50%</h3><p>Si te gusta, pagas la mitad por Yape o transferencia y empiezo.</p></li>
+        <li><h3>Entrega</h3><p>En 5 a 7 días tu página está en línea. Pagas el resto al recibirla.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="preguntas" style="padding-top:0">
+    <div class="wrap faq-grid">
+      <div>
+        <span class="kicker">Preguntas frecuentes</span>
+        <h2>Lo que suelen preguntar</h2>
+        <p class="sub">¿Otra duda? Escríbeme y te respondo el mismo día.</p>
+        <div class="cta-row" style="justify-content:flex-start"><a class="btn wa js-wa sm" href="#contacto">Preguntar por WhatsApp</a></div>
+      </div>
+      <div>
+        <details><summary>¿Necesito saber de computación?</summary><p>No. Tú me das la información por WhatsApp y yo hago todo. Si después quieres cambiar un precio o una foto, me escribes.</p></details>
+        <details><summary>¿Qué es el dominio y el hosting?</summary><p>El dominio es el nombre de tu página (por ejemplo, tubarberia.com) y el hosting es donde vive en internet. Se pagan una vez al año al proveedor, a tu nombre, así que la página es tuya.</p></details>
+        <details><summary>¿Cómo pago?</summary><p>Por Yape, Plin o transferencia. El 50% al empezar y el resto cuando recibes tu página.</p></details>
+        <details><summary>¿Y si quiero cambios después?</summary><p>Los ajustes pequeños durante la primera semana de entrega van incluidos. Para cambios continuos hay un plan de mantenimiento mensual opcional.</p></details>
+        <details><summary>¿Me garantizas más clientes?</summary><p>No puedo prometer una cantidad. Lo que sí hago es que quien te busque encuentre tus precios, tus horarios y una forma fácil de escribirte.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-box">
+        <span class="kicker">Empecemos</span>
+        <h2>Escríbeme y te muestro tu demo</h2>
+        <p class="sub">Cuéntame de tu negocio. Te respondo el mismo día con una idea de cómo quedaría y cuánto costaría.</p>
+        <div class="cta-row"><a class="btn wa js-wa" href="#contacto">Abrir WhatsApp</a></div>
+        <p class="numline">O escribe al <strong id="num">+51 953 048 988</strong> <button class="copy" id="copy" type="button">Copiar número</button></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Anbet · Páginas web para negocios locales en Perú · Fotos de Pixabay</div></footer>
+
+<script>
+  // Número en formato internacional sin "+" ni espacios (51 = Perú).
+  var CONFIG = { numero: "51953048988", mensaje: "Hola, vi tu página y quiero una página web para mi negocio." };
+
+  // Duplica cada fila de fichas para que el movimiento sea continuo, sin saltos.
+  document.querySelectorAll(".track").forEach(function (t) {
+    var copy = t.cloneNode(true).children;
+    Array.prototype.slice.call(copy).forEach(function (c) { c.setAttribute("aria-hidden", "true"); t.appendChild(c); });
+  });
+
+  var url = "https://wa.me/" + CONFIG.numero + "?text=" + encodeURIComponent(CONFIG.mensaje);
+  document.querySelectorAll(".js-wa").forEach(function (a) { a.href = url; a.target = "_blank"; a.rel = "noopener"; });
+  document.getElementById("num").textContent = "+" + CONFIG.numero.replace(/^(\d{2})(\d{3})(\d{3})(\d{3})$/, "$1 $2 $3 $4");
+
+  document.getElementById("copy").addEventListener("click", function () {
+    var btn = this, text = "+" + CONFIG.numero;
+    function ok() { btn.textContent = "Copiado"; setTimeout(function () { btn.textContent = "Copiar número"; }, 1800); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById("num"));
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+    try { navigator.clipboard.writeText(text).then(ok, fallback); } catch (e) { fallback(); }
+  });
+
+  // Efectos al hacer scroll (se desactivan si la persona pidió menos movimiento).
+  (function () {
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (calm || !("IntersectionObserver" in window)) return;
+
+    var targets = document.querySelectorAll(
+      ".hero-copy > *, .stage2 > .phone, .tiles, " +
+      "section > .wrap > .kicker, section > .wrap > h2, section > .wrap > .sub, section > .wrap > .note, " +
+      ".bento .card, .demo, .plan, .steps li, details, .faq-grid > div, .cta-box"
+    );
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.intersectionRatio >= 0.12) e.target.classList.add("in");
+        else if (!e.isIntersecting) e.target.classList.remove("in"); // al salir de la pantalla vuelve a su posición inicial y se anima otra vez
+      });
+    }, { threshold: [0, 0.12], rootMargin: "0px 0px -6% 0px" });
+
+    targets.forEach(function (el) {
+      var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.setProperty("--i", Math.min(sibs, 6));
+      el.classList.add("rv");
+      if (el.classList.contains("phone")) el.classList.add("rv-scale");
+      if (el.classList.contains("side")) el.classList.add(el.classList.contains("l") ? "rv-left" : "rv-right");
+      io.observe(el);
+    });
+    document.documentElement.classList.add("rv-on");
+
+    var hero = document.querySelector(".hero"), nav = document.querySelector(".nav-wrap"), ticking = false;
+    function onScroll() {
+      var y = window.scrollY || 0;
+      if (hero) hero.style.setProperty("--py", Math.min(y * 0.25, 200) + "px");
+      if (nav) nav.classList.toggle("scrolled", y > 24);
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+  })();
+</script>
